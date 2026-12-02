@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { authApi } from "./lib/api";
 
 type Suit = "♥" | "♦" | "♣" | "♠";
@@ -34,7 +35,7 @@ export default function App() {
   const handRanks = useMemo(() => [...new Set(hand.map(c=>c.rank))], [hand]);
   const totalSets = sets.length + botSets.length;
 
-  async function submitAuth(e: React.FormEvent) {
+  async function submitAuth(e: FormEvent) {
     e.preventDefault(); setBusy(true); setNotice("");
     try {
       const result:any = authMode === "register" ? await authApi.register(email,password) : await authApi.login(email,password);
