@@ -20,7 +20,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .insert({ email, password_hash, role: "player" })
       .select("id,email,role,created_at").single();
     if (error?.code === "23505") return res.status(409).json({ error: "An account with this email already exists" });
-    if (error) { console.error("Register database error:", error.message); return res.status(500).json({ error: "Could not create account" }); }
+    if (error) { console.error("Register database error:", { code: error.code, message: error.message, details: error.details, hint: error.hint }); return res.status(500).json({ error: "Could not create account. Check the Supabase users table and server key.", code: error.code || "DATABASE_ERROR" }); }
     return res.status(201).json({ message: "Account created successfully", user: data });
   } catch (error) {
     console.error("Register error:", error);
